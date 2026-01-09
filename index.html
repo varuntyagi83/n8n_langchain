@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n + LangChain: The Complete Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-shadow { box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .glow { box-shadow: 0 0 30px rgba(99, 102, 241, 0.3); }
+        .glow-green { box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+        .glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.3); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        .code-block .comment { color: #6a9955; }
+        .code-block .keyword { color: #c586c0; }
+        .code-block .string { color: #ce9178; }
+        .code-block .function { color: #dcdcaa; }
+        .code-block .variable { color: #9cdcfe; }
+        .code-block .class { color: #4ec9b0; }
+        .code-block .operator { color: #d4d4d4; }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Title -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-white mb-3">n8n + LangChain: The Complete Guide</h1>
+            <p class="text-slate-400 text-lg">Understanding the relationship and when to use what</p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="bg-slate-800 rounded-2xl p-6 mb-10 card-shadow">
+            <h2 class="text-lg font-bold text-white mb-4">📑 What's Covered</h2>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="text-slate-300">1. The Hidden Relationship</div>
+                <div class="text-slate-300">5. Using LangChain Directly in n8n</div>
+                <div class="text-slate-300">2. Technology Stack</div>
+                <div class="text-slate-300">6. Raw LangChain Code Examples</div>
+                <div class="text-slate-300">3. Simple Analogies</div>
+                <div class="text-slate-300">7. Three Levels of Control</div>
+                <div class="text-slate-300">4. What is LangChain?</div>
+                <div class="text-slate-300">8. Complete Decision Guide</div>
+            </div>
+        </div>
+
+        <!-- The Big Revelation Box -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-6 mb-10 glow">
+            <div class="flex items-center gap-4">
+                <div class="text-5xl">🤯</div>
+                <div class="text-white">
+                    <div class="text-2xl font-bold mb-1">The Key Insight</div>
+                    <div class="text-indigo-100 text-lg">
+                        n8n's AI Agent node <strong>IS using LangChain under the hood</strong>. 
+                        LangChain isn't something separate—it's the engine powering your n8n AI workflows!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Architecture Stack -->
+        <div class="bg-slate-800 rounded-3xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-6 text-center">🏗️ The Technology Stack</h2>
+            
+            <div class="relative">
+                
+                <!-- Layer 1: You -->
+                <div class="relative z-10 mb-4">
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl p-5 max-w-md mx-auto">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center text-3xl">👤</div>
+                            <div class="text-white">
+                                <div class="font-bold text-lg">YOU</div>
+                                <div class="text-emerald-100 text-sm">Drag & drop nodes, build workflows visually</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex justify-center my-2">
+                    <div class="flex flex-col items-center">
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-emerald-500 to-orange-500"></div>
+                        <div class="text-slate-500 text-xs">interacts with</div>
+                        <div class="w-0.5 h-4 bg-gradient-to-b from-orange-500 to-orange-500"></div>
+                        <div class="text-orange-400">▼</div>
+                    </div>
+                </div>
+
+                <!-- Layer 2: n8n -->
+                <div class="relative z-10 mb-4">
+                    <div class="bg-gradient-to-r from-orange-500 to-amber-500 rounded-2xl p-5 max-w-lg mx-auto">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div class="text-white">
+                                <div class="font-bold text-lg">n8n</div>
+                                <div class="text-orange-100 text-sm">Visual UI, workflow engine, 400+ integrations</div>
+                            </div>
+                        </div>
+                        <!-- n8n nodes visual -->
+                        <div class="mt-4 flex justify-center gap-3">
+                            <div class="bg-white/20 rounded-lg px-3 py-2 text-white text-xs flex items-center gap-2">
+                                <span>🤖</span> AI Agent
+                            </div>
+                            <div class="bg-white/20 rounded-lg px-3 py-2 text-white text-xs flex items-center gap-2">
+                                <span>⛓️</span> LLM Chain
+                            </div>
+                            <div class="bg-white/20 rounded-lg px-3 py-2 text-white text-xs flex items-center gap-2">
+                                <span>❓</span> Q&A Chain
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arrow with "calls internally" -->
+                <div class="flex justify-center my-2">
+                    <div class="flex flex-col items-center">
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-orange-500 to-indigo-500"></div>
+                        <div class="bg-slate-700 text-indigo-400 text-xs px-3 py-1 rounded-full border border-indigo-500/50">
+                            calls internally
+                        </div>
+                        <div class="w-0.5 h-4 bg-gradient-to-b from-indigo-500 to-indigo-500"></div>
+                        <div class="text-indigo-400">▼</div>
+                    </div>
+                </div>
+
+                <!-- Layer 3: LangChain (THE KEY LAYER) -->
+                <div class="relative z-10 mb-4">
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-5 max-w-xl mx-auto glow pulse">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center text-3xl">🦜</div>
+                            <div class="text-white">
+                                <div class="font-bold text-lg">LangChain</div>
+                                <div class="text-indigo-200 text-sm">The actual AI orchestration library (hidden from you)</div>
+                            </div>
+                        </div>
+                        <!-- LangChain internals -->
+                        <div class="mt-4 grid grid-cols-4 gap-2">
+                            <div class="bg-white/10 rounded-lg p-2 text-center">
+                                <div class="text-lg">⛓️</div>
+                                <div class="text-white text-xs">Chains</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-2 text-center">
+                                <div class="text-lg">🤖</div>
+                                <div class="text-white text-xs">Agents</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-2 text-center">
+                                <div class="text-lg">🧠</div>
+                                <div class="text-white text-xs">Memory</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-2 text-center">
+                                <div class="text-lg">🔧</div>
+                                <div class="text-white text-xs">Tools</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hidden label -->
+                    <div class="text-center mt-2">
+                        <span class="bg-indigo-500/20 text-indigo-400 text-xs px-3 py-1 rounded-full">
+                            ← This is what n8n wraps for you!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex justify-center my-2">
+                    <div class="flex flex-col items-center">
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-purple-500 to-green-500"></div>
+                        <div class="text-slate-500 text-xs">sends requests to</div>
+                        <div class="w-0.5 h-4 bg-gradient-to-b from-green-500 to-green-500"></div>
+                        <div class="text-green-400">▼</div>
+                    </div>
+                </div>
+
+                <!-- Layer 4: LLM APIs -->
+                <div class="relative z-10">
+                    <div class="bg-gradient-to-r from-green-600 to-cyan-600 rounded-2xl p-5 max-w-lg mx-auto">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center text-3xl">🧠</div>
+                            <div class="text-white">
+                                <div class="font-bold text-lg">LLM APIs</div>
+                                <div class="text-green-100 text-sm">The actual AI models that generate responses</div>
+                            </div>
+                        </div>
+                        <!-- LLM logos -->
+                        <div class="mt-4 flex justify-center gap-4">
+                            <div class="bg-white/20 rounded-lg px-4 py-2 text-white text-sm">Claude</div>
+                            <div class="bg-white/20 rounded-lg px-4 py-2 text-white text-sm">GPT-4</div>
+                            <div class="bg-white/20 rounded-lg px-4 py-2 text-white text-sm">Gemini</div>
+                            <div class="bg-white/20 rounded-lg px-4 py-2 text-white text-sm">Llama</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Analogy -->
+        <div class="grid grid-cols-2 gap-6 mb-10">
+            <!-- Car Analogy -->
+            <div class="bg-slate-800 rounded-2xl p-6 card-shadow">
+                <div class="text-2xl mb-3">🚗</div>
+                <h3 class="text-white font-bold text-lg mb-3">Car Analogy</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">You</strong> = The driver</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">n8n</strong> = The car (steering wheel, pedals)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">LangChain</strong> = The engine</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">LLM API</strong> = The fuel</span>
+                    </div>
+                </div>
+                <div class="mt-4 text-slate-400 text-sm">
+                    You don't need to understand the engine to drive the car!
+                </div>
+            </div>
+
+            <!-- Restaurant Analogy -->
+            <div class="bg-slate-800 rounded-2xl p-6 card-shadow">
+                <div class="text-2xl mb-3">🍽️</div>
+                <h3 class="text-white font-bold text-lg mb-3">Restaurant Analogy</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">You</strong> = The customer</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">n8n</strong> = The menu & waiter</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">LangChain</strong> = The kitchen</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="text-slate-300"><strong class="text-white">LLM API</strong> = The ingredients</span>
+                    </div>
+                </div>
+                <div class="mt-4 text-slate-400 text-sm">
+                    You order from the menu, not directly from the kitchen!
+                </div>
+            </div>
+        </div>
+
+        <!-- What is LangChain - Architecture Diagram -->
+        <div class="bg-slate-800 rounded-3xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-2 text-center">🦜🔗 What is LangChain?</h2>
+            <p class="text-slate-400 text-center mb-6">A framework that connects LLMs to the real world</p>
+            
+            <div class="bg-slate-900 rounded-2xl p-6">
+                <!-- User Input -->
+                <div class="flex justify-center mb-6">
+                    <div class="bg-blue-500/20 border border-blue-500 rounded-xl p-4 max-w-sm">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-xl">👤</div>
+                            <div>
+                                <div class="text-white font-medium">User Input</div>
+                                <div class="text-blue-300 text-sm">"Summarize my sales data"</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex justify-center mb-4">
+                    <div class="text-slate-500">↓</div>
+                </div>
+
+                <!-- LangChain Core -->
+                <div class="bg-gradient-to-r from-purple-900/50 to-indigo-900/50 border border-purple-500/30 rounded-2xl p-6 mb-6">
+                    <div class="text-center mb-4">
+                        <span class="bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-medium">LangChain Framework</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="bg-purple-500/20 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-2">⛓️</div>
+                            <div class="text-white font-medium text-sm">Chains</div>
+                            <div class="text-purple-300 text-xs">Sequential workflows</div>
+                        </div>
+                        <div class="bg-indigo-500/20 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-2">🤖</div>
+                            <div class="text-white font-medium text-sm">Agents</div>
+                            <div class="text-indigo-300 text-xs">Decision makers</div>
+                        </div>
+                        <div class="bg-pink-500/20 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-2">🧠</div>
+                            <div class="text-white font-medium text-sm">Memory</div>
+                            <div class="text-pink-300 text-xs">Context retention</div>
+                        </div>
+                        <div class="bg-violet-500/20 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-2">📝</div>
+                            <div class="text-white font-medium text-sm">Prompts</div>
+                            <div class="text-violet-300 text-xs">Template engine</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-slate-800 rounded-xl p-3 text-center">
+                        <span class="text-slate-300 text-sm">
+                            🔄 Orchestrates: input → prompts → LLM → tools → output
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex justify-center mb-4">
+                    <div class="text-slate-500">↓</div>
+                </div>
+
+                <!-- External Connections -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4">
+                        <div class="text-green-400 font-medium text-sm mb-3 text-center">LLM Providers</div>
+                        <div class="space-y-2">
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">Claude</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">GPT-4</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">Llama</div>
+                        </div>
+                    </div>
+                    <div class="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
+                        <div class="text-orange-400 font-medium text-sm mb-3 text-center">Tools & Actions</div>
+                        <div class="space-y-2">
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">🔍 Web Search</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">💻 Code Exec</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">🔌 APIs</div>
+                        </div>
+                    </div>
+                    <div class="bg-cyan-500/10 border border-cyan-500/30 rounded-xl p-4">
+                        <div class="text-cyan-400 font-medium text-sm mb-3 text-center">Data Sources</div>
+                        <div class="space-y-2">
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">📄 Documents</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">🗄️ Databases</div>
+                            <div class="bg-slate-800 rounded px-2 py-1 text-xs text-slate-300 text-center">🔮 Vector Stores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RAW LANGCHAIN CODE EXAMPLES -->
+        <div class="bg-slate-800 rounded-3xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-2 text-center">👨‍💻 What Raw LangChain Code Looks Like</h2>
+            <p class="text-slate-400 text-center mb-6">This is what developers write when using LangChain directly</p>
+
+            <div class="grid grid-cols-2 gap-6">
+                <!-- Python Example -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">🐍</div>
+                        <span class="text-blue-400 font-semibold">Python - Basic Chain</span>
+                    </div>
+                    <div class="code-block">
+                        <div class="comment"># Install: pip install langchain langchain-openai</div>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain_openai</span> <span class="keyword">import</span> <span class="class">ChatOpenAI</span>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain.prompts</span> <span class="keyword">import</span> <span class="class">ChatPromptTemplate</span>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain.schema.output_parser</span> <span class="keyword">import</span> <span class="class">StrOutputParser</span>
+                        <br><br>
+                        <div class="comment"># Initialize the LLM</div>
+                        <span class="variable">llm</span> <span class="operator">=</span> <span class="class">ChatOpenAI</span>(
+                        <br>
+                        <span class="variable">    model</span><span class="operator">=</span><span class="string">"gpt-4"</span>,
+                        <br>
+                        <span class="variable">    temperature</span><span class="operator">=</span><span class="string">0.7</span>
+                        <br>
+                        )
+                        <br><br>
+                        <div class="comment"># Create a prompt template</div>
+                        <span class="variable">prompt</span> <span class="operator">=</span> <span class="class">ChatPromptTemplate</span>.<span class="function">from_template</span>(
+                        <br>
+                        <span class="string">    "Summarize this in 3 bullet points: {text}"</span>
+                        <br>
+                        )
+                        <br><br>
+                        <div class="comment"># Build the chain using LCEL</div>
+                        <span class="variable">chain</span> <span class="operator">=</span> <span class="variable">prompt</span> <span class="operator">|</span> <span class="variable">llm</span> <span class="operator">|</span> <span class="class">StrOutputParser</span>()
+                        <br><br>
+                        <div class="comment"># Run it</div>
+                        <span class="variable">result</span> <span class="operator">=</span> <span class="variable">chain</span>.<span class="function">invoke</span>({<span class="string">"text"</span>: <span class="string">"Your long text here..."</span>})
+                        <br>
+                        <span class="function">print</span>(<span class="variable">result</span>)
+                    </div>
+                </div>
+
+                <!-- Python Agent Example -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">🤖</div>
+                        <span class="text-purple-400 font-semibold">Python - Agent with Tools</span>
+                    </div>
+                    <div class="code-block">
+                        <span class="keyword">from</span> <span class="variable">langchain.agents</span> <span class="keyword">import</span> <span class="class">create_openai_tools_agent</span>, <span class="class">AgentExecutor</span>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain_openai</span> <span class="keyword">import</span> <span class="class">ChatOpenAI</span>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain.tools</span> <span class="keyword">import</span> <span class="class">Tool</span>
+                        <br>
+                        <span class="keyword">from</span> <span class="variable">langchain</span> <span class="keyword">import</span> <span class="variable">hub</span>
+                        <br><br>
+                        <div class="comment"># Define tools</div>
+                        <span class="variable">tools</span> <span class="operator">=</span> [
+                        <br>
+                        <span class="class">    Tool</span>(
+                        <br>
+                        <span class="variable">        name</span><span class="operator">=</span><span class="string">"calculator"</span>,
+                        <br>
+                        <span class="variable">        func</span><span class="operator">=</span><span class="keyword">lambda</span> <span class="variable">x</span>: <span class="function">eval</span>(<span class="variable">x</span>),
+                        <br>
+                        <span class="variable">        description</span><span class="operator">=</span><span class="string">"Math calculations"</span>
+                        <br>
+                            )
+                        <br>
+                        ]
+                        <br><br>
+                        <div class="comment"># Create agent</div>
+                        <span class="variable">llm</span> <span class="operator">=</span> <span class="class">ChatOpenAI</span>(<span class="variable">model</span><span class="operator">=</span><span class="string">"gpt-4"</span>)
+                        <br>
+                        <span class="variable">prompt</span> <span class="operator">=</span> <span class="variable">hub</span>.<span class="function">pull</span>(<span class="string">"hwchase17/openai-tools-agent"</span>)
+                        <br>
+                        <span class="variable">agent</span> <span class="operator">=</span> <span class="function">create_openai_tools_agent</span>(<span class="variable">llm</span>, <span class="variable">tools</span>, <span class="variable">prompt</span>)
+                        <br><br>
+                        <div class="comment"># Execute</div>
+                        <span class="variable">executor</span> <span class="operator">=</span> <span class="class">AgentExecutor</span>(<span class="variable">agent</span><span class="operator">=</span><span class="variable">agent</span>, <span class="variable">tools</span><span class="operator">=</span><span class="variable">tools</span>)
+                        <br>
+                        <span class="variable">result</span> <span class="operator">=</span> <span class="variable">executor</span>.<span class="function">invoke</span>({<span class="string">"input"</span>: <span class="string">"What is 25 * 4?"</span>})
+                    </div>
+                </div>
+            </div>
+
+            <!-- JavaScript Example -->
+            <div class="mt-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">JS</div>
+                    <span class="text-yellow-400 font-semibold">JavaScript/TypeScript - RAG Chain</span>
+                </div>
+                <div class="code-block">
+                    <span class="keyword">import</span> { <span class="class">ChatOpenAI</span> } <span class="keyword">from</span> <span class="string">"@langchain/openai"</span>;
+                    <br>
+                    <span class="keyword">import</span> { <span class="class">MemoryVectorStore</span> } <span class="keyword">from</span> <span class="string">"langchain/vectorstores/memory"</span>;
+                    <br>
+                    <span class="keyword">import</span> { <span class="class">OpenAIEmbeddings</span> } <span class="keyword">from</span> <span class="string">"@langchain/openai"</span>;
+                    <br>
+                    <span class="keyword">import</span> { <span class="class">createRetrievalChain</span> } <span class="keyword">from</span> <span class="string">"langchain/chains/retrieval"</span>;
+                    <br>
+                    <span class="keyword">import</span> { <span class="class">createStuffDocumentsChain</span> } <span class="keyword">from</span> <span class="string">"langchain/chains/combine_documents"</span>;
+                    <br><br>
+                    <div class="comment">// Initialize components</div>
+                    <span class="keyword">const</span> <span class="variable">llm</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="class">ChatOpenAI</span>({ <span class="variable">modelName</span>: <span class="string">"gpt-4"</span> });
+                    <br>
+                    <span class="keyword">const</span> <span class="variable">embeddings</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="class">OpenAIEmbeddings</span>();
+                    <br><br>
+                    <div class="comment">// Create vector store from documents</div>
+                    <span class="keyword">const</span> <span class="variable">vectorStore</span> <span class="operator">=</span> <span class="keyword">await</span> <span class="class">MemoryVectorStore</span>.<span class="function">fromDocuments</span>(<span class="variable">docs</span>, <span class="variable">embeddings</span>);
+                    <br>
+                    <span class="keyword">const</span> <span class="variable">retriever</span> <span class="operator">=</span> <span class="variable">vectorStore</span>.<span class="function">asRetriever</span>();
+                    <br><br>
+                    <div class="comment">// Build RAG chain</div>
+                    <span class="keyword">const</span> <span class="variable">combineDocsChain</span> <span class="operator">=</span> <span class="keyword">await</span> <span class="function">createStuffDocumentsChain</span>({ <span class="variable">llm</span>, <span class="variable">prompt</span> });
+                    <br>
+                    <span class="keyword">const</span> <span class="variable">retrievalChain</span> <span class="operator">=</span> <span class="keyword">await</span> <span class="function">createRetrievalChain</span>({ <span class="variable">combineDocsChain</span>, <span class="variable">retriever</span> });
+                    <br><br>
+                    <div class="comment">// Query</div>
+                    <span class="keyword">const</span> <span class="variable">response</span> <span class="operator">=</span> <span class="keyword">await</span> <span class="variable">retrievalChain</span>.<span class="function">invoke</span>({ <span class="variable">input</span>: <span class="string">"What is in my documents?"</span> });
+                </div>
+            </div>
+
+            <!-- Complexity Note -->
+            <div class="mt-6 bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">⚠️</div>
+                    <div>
+                        <div class="text-amber-400 font-bold mb-1">This is What n8n Saves You From!</div>
+                        <div class="text-slate-300 text-sm">
+                            All this code, imports, configuration, and debugging... n8n wraps it into visual nodes you can just drag and drop.
+                            The same functionality above takes 30 seconds in n8n vs 30+ minutes writing code.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- n8n vs Raw LangChain Code Comparison -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-6">⚖️ Side-by-Side: n8n Visual vs Raw LangChain Code</h2>
+            
+            <div class="grid grid-cols-2 gap-8">
+                <!-- n8n Way -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center text-white font-bold">n8n</div>
+                        <span class="text-orange-400 font-semibold text-lg">Visual Approach</span>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-6">
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="bg-slate-700 rounded-lg px-6 py-3 text-white text-sm w-full text-center">
+                                🔗 Webhook Trigger
+                            </div>
+                            <div class="text-slate-500">↓</div>
+                            <div class="bg-orange-500/20 border-2 border-orange-500 rounded-lg px-6 py-3 text-orange-300 w-full text-center">
+                                🤖 AI Agent Node
+                            </div>
+                            <div class="text-slate-500">↓</div>
+                            <div class="bg-slate-700 rounded-lg px-6 py-3 text-white text-sm w-full text-center">
+                                📤 Respond to Webhook
+                            </div>
+                        </div>
+                        <div class="mt-6 space-y-2">
+                            <div class="flex items-center gap-2 text-emerald-400">
+                                <span>✓</span>
+                                <span class="text-sm">30 seconds to set up</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-emerald-400">
+                                <span>✓</span>
+                                <span class="text-sm">No coding required</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-emerald-400">
+                                <span>✓</span>
+                                <span class="text-sm">Visual debugging</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-emerald-400">
+                                <span>✓</span>
+                                <span class="text-sm">400+ integrations included</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LangChain Way -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center text-2xl">🦜</div>
+                        <span class="text-indigo-400 font-semibold text-lg">Code Approach</span>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4">
+                        <div class="code-block text-xs" style="padding: 12px;">
+                            <span class="keyword">from</span> <span class="variable">langchain.agents</span> <span class="keyword">import</span> <span class="class">initialize_agent</span>
+                            <br>
+                            <span class="keyword">from</span> <span class="variable">langchain_openai</span> <span class="keyword">import</span> <span class="class">ChatOpenAI</span>
+                            <br>
+                            <span class="keyword">from</span> <span class="variable">langchain.tools</span> <span class="keyword">import</span> <span class="class">Tool</span>
+                            <br>
+                            <span class="keyword">from</span> <span class="variable">flask</span> <span class="keyword">import</span> <span class="class">Flask</span>, <span class="variable">request</span>
+                            <br><br>
+                            <span class="variable">app</span> <span class="operator">=</span> <span class="class">Flask</span>(<span class="variable">__name__</span>)
+                            <br>
+                            <span class="variable">llm</span> <span class="operator">=</span> <span class="class">ChatOpenAI</span>(<span class="variable">temperature</span><span class="operator">=</span><span class="string">0</span>)
+                            <br>
+                            <span class="variable">tools</span> <span class="operator">=</span> [<span class="class">Tool</span>(...)]
+                            <br>
+                            <span class="variable">agent</span> <span class="operator">=</span> <span class="function">initialize_agent</span>(...)
+                            <br><br>
+                            <span class="keyword">@</span><span class="variable">app</span>.<span class="function">route</span>(<span class="string">'/webhook'</span>)
+                            <br>
+                            <span class="keyword">def</span> <span class="function">webhook</span>():
+                            <br>
+                                <span class="keyword">    return</span> <span class="variable">agent</span>.<span class="function">run</span>(...)
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center gap-2 text-amber-400">
+                                <span>⚠</span>
+                                <span class="text-sm">30+ lines of code</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-amber-400">
+                                <span>⚠</span>
+                                <span class="text-sm">Python/JS skills required</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-amber-400">
+                                <span>⚠</span>
+                                <span class="text-sm">Manual error handling</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-amber-400">
+                                <span>⚠</span>
+                                <span class="text-sm">Build integrations yourself</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Using LangChain Directly in n8n -->
+        <div class="bg-gradient-to-r from-emerald-900 to-teal-900 rounded-3xl p-8 mb-10 card-shadow border-2 border-emerald-500/30 glow-green">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="text-4xl">🔓</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Yes! You CAN Use LangChain Directly in n8n</h2>
+                    <p class="text-emerald-300">For power users who want more control</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 mb-8">
+                <!-- Method 1: Code Node -->
+                <div class="bg-slate-800/50 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-2xl mb-4">📝</div>
+                    <h3 class="text-white font-bold mb-2">1. Code Node</h3>
+                    <p class="text-slate-300 text-sm mb-3">
+                        Write custom JavaScript and import LangChain modules directly.
+                    </p>
+                    <div class="bg-slate-900 rounded-lg p-3 font-mono text-xs">
+                        <span class="text-pink-400">const</span> <span class="text-white">{ ChatOpenAI } =</span><br>
+                        <span class="text-pink-400">  require</span><span class="text-white">(</span><span class="text-green-300">'@langchain/openai'</span><span class="text-white">);</span>
+                    </div>
+                </div>
+
+                <!-- Method 2: LangChain Nodes -->
+                <div class="bg-slate-800/50 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-2xl mb-4">🧩</div>
+                    <h3 class="text-white font-bold mb-2">2. Advanced AI Sub-Nodes</h3>
+                    <p class="text-slate-300 text-sm mb-3">
+                        n8n exposes LangChain components as connectable sub-nodes.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Vector Store nodes</div>
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Memory nodes</div>
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Text Splitter nodes</div>
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Embedding nodes</div>
+                    </div>
+                </div>
+
+                <!-- Method 3: Custom Functions -->
+                <div class="bg-slate-800/50 rounded-xl p-5 border border-emerald-500/20">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center text-2xl mb-4">⚙️</div>
+                    <h3 class="text-white font-bold mb-2">3. Custom Tool Node</h3>
+                    <p class="text-slate-300 text-sm mb-3">
+                        Create custom tools for your Agent using LangChain's tool interface.
+                    </p>
+                    <div class="space-y-2">
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Define custom functions</div>
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Connect to Agent node</div>
+                        <div class="bg-slate-900 rounded px-2 py-1 text-xs text-slate-300">• Full control over logic</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual: n8n LangChain Sub-Nodes -->
+            <div class="bg-slate-800 rounded-2xl p-6">
+                <h3 class="text-white font-bold mb-4 text-center">🔌 LangChain Components Exposed in n8n</h3>
+                <div class="flex items-center justify-center gap-4 flex-wrap">
+                    <!-- Central Agent -->
+                    <div class="bg-orange-500 rounded-xl px-4 py-3 text-white font-medium">
+                        🤖 AI Agent
+                    </div>
+                    
+                    <div class="text-slate-500 text-2xl">←</div>
+                    
+                    <!-- Connected Sub-nodes -->
+                    <div class="flex flex-col gap-2">
+                        <div class="bg-indigo-500/20 border border-indigo-500 rounded-lg px-3 py-2 text-indigo-300 text-sm flex items-center gap-2">
+                            <span>🧠</span> Chat Model (OpenAI/Claude/etc.)
+                        </div>
+                        <div class="bg-purple-500/20 border border-purple-500 rounded-lg px-3 py-2 text-purple-300 text-sm flex items-center gap-2">
+                            <span>💾</span> Memory (Buffer/Window/etc.)
+                        </div>
+                        <div class="bg-cyan-500/20 border border-cyan-500 rounded-lg px-3 py-2 text-cyan-300 text-sm flex items-center gap-2">
+                            <span>🔧</span> Tools (Calculator/Code/HTTP/Custom)
+                        </div>
+                        <div class="bg-pink-500/20 border border-pink-500 rounded-lg px-3 py-2 text-pink-300 text-sm flex items-center gap-2">
+                            <span>📚</span> Vector Store Retriever
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <span class="bg-emerald-500/20 text-emerald-400 text-sm px-4 py-2 rounded-full">
+                        Each of these sub-nodes = A LangChain component you can configure!
+                    </span>
+                </div>
+            </div>
+
+            <!-- Example Use Case -->
+            <div class="mt-6 bg-slate-800/50 rounded-xl p-5 border border-amber-500/30">
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">💡</div>
+                    <div>
+                        <div class="text-amber-400 font-bold mb-2">Example: When to Use LangChain Directly in n8n</div>
+                        <ul class="text-slate-300 text-sm space-y-2">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400">→</span>
+                                <span>Custom RAG pipeline with specific chunking strategy using <strong class="text-white">Text Splitter</strong> nodes</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400">→</span>
+                                <span>Building an Agent with custom tools using <strong class="text-white">Custom Tool</strong> node</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400">→</span>
+                                <span>Switching memory types (Buffer vs Summary vs Window) using <strong class="text-white">Memory</strong> sub-nodes</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400">→</span>
+                                <span>Complex chains with custom prompts using <strong class="text-white">Code</strong> node + LangChain imports</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The 3 Levels of Control -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-6 text-center">📊 Three Levels of Control in n8n</h2>
+            
+            <div class="relative">
+                <!-- Level bars -->
+                <div class="space-y-4">
+                    <!-- Level 1 -->
+                    <div class="flex items-center gap-4">
+                        <div class="w-24 text-right">
+                            <span class="text-emerald-400 font-bold">Easy</span>
+                        </div>
+                        <div class="flex-1 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-xl p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="text-white">
+                                    <div class="font-bold">Standard AI Nodes</div>
+                                    <div class="text-emerald-100 text-sm">AI Agent, Basic LLM Chain, Q&A Chain</div>
+                                </div>
+                                <div class="text-emerald-200 text-sm">No code needed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 2 -->
+                    <div class="flex items-center gap-4">
+                        <div class="w-24 text-right">
+                            <span class="text-amber-400 font-bold">Medium</span>
+                        </div>
+                        <div class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="text-white">
+                                    <div class="font-bold">LangChain Sub-Nodes</div>
+                                    <div class="text-amber-100 text-sm">Memory, Vector Stores, Text Splitters, Custom Tools</div>
+                                </div>
+                                <div class="text-amber-200 text-sm">Configure components</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 3 -->
+                    <div class="flex items-center gap-4">
+                        <div class="w-24 text-right">
+                            <span class="text-red-400 font-bold">Advanced</span>
+                        </div>
+                        <div class="flex-1 bg-gradient-to-r from-red-500 to-pink-500 rounded-xl p-4">
+                            <div class="flex items-center justify-between">
+                                <div class="text-white">
+                                    <div class="font-bold">Code Node + LangChain</div>
+                                    <div class="text-red-100 text-sm">Direct imports, custom chains, full programmatic control</div>
+                                </div>
+                                <div class="text-red-200 text-sm">JavaScript required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Arrow indicator -->
+                <div class="absolute -right-16 top-1/2 -translate-y-1/2 flex flex-col items-center">
+                    <div class="text-slate-500 text-xs mb-1">More</div>
+                    <div class="w-0.5 h-16 bg-gradient-to-b from-emerald-500 via-amber-500 to-red-500 rounded-full"></div>
+                    <div class="text-slate-500 text-xs mt-1">Control</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEGA DECISION GUIDE -->
+        <div class="bg-gradient-to-r from-amber-900 to-orange-900 rounded-3xl p-8 mb-10 card-shadow border-2 border-amber-500/30 glow-amber">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="text-4xl">🧭</div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">The Complete Decision Guide</h2>
+                    <p class="text-amber-300">When to use Raw LangChain vs LangChain in n8n vs n8n Standard Nodes</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-slate-800 rounded-2xl p-6 mb-6 overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-700">
+                            <th class="text-left p-3 text-slate-400">Criteria</th>
+                            <th class="text-center p-3">
+                                <div class="text-indigo-400 font-bold">Raw LangChain</div>
+                                <div class="text-indigo-300 text-xs">(Python/JS Code)</div>
+                            </th>
+                            <th class="text-center p-3">
+                                <div class="text-amber-400 font-bold">LangChain in n8n</div>
+                                <div class="text-amber-300 text-xs">(Sub-nodes/Code Node)</div>
+                            </th>
+                            <th class="text-center p-3">
+                                <div class="text-emerald-400 font-bold">n8n Standard</div>
+                                <div class="text-emerald-300 text-xs">(AI Agent, Chains)</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-300">
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Coding Required</td>
+                            <td class="p-3 text-center"><span class="text-red-400">Full Python/JS</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">Optional/Minimal</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">None</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Setup Time</td>
+                            <td class="p-3 text-center"><span class="text-red-400">Hours/Days</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">Minutes</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">Seconds</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Flexibility</td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">Unlimited</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">High</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">Medium</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Integrations</td>
+                            <td class="p-3 text-center"><span class="text-red-400">Build yourself</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">400+ built-in</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">400+ built-in</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Debugging</td>
+                            <td class="p-3 text-center"><span class="text-red-400">Console/Logs</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">Visual UI</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">Visual UI</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Deployment</td>
+                            <td class="p-3 text-center"><span class="text-red-400">Manual infra</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">n8n handles it</span></td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">n8n handles it</span></td>
+                        </tr>
+                        <tr class="border-b border-slate-700/50">
+                            <td class="p-3 font-medium text-white">Latest Features</td>
+                            <td class="p-3 text-center"><span class="text-emerald-400">Immediate</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">Some delay</span></td>
+                            <td class="p-3 text-center"><span class="text-amber-400">More delay</span></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-white">Best For</td>
+                            <td class="p-3 text-center text-indigo-300">Custom products, Full control needed</td>
+                            <td class="p-3 text-center text-amber-300">Advanced workflows, Custom RAG</td>
+                            <td class="p-3 text-center text-emerald-300">Quick automation, Standard use cases</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Decision Flowchart -->
+            <div class="bg-slate-800 rounded-2xl p-6">
+                <h3 class="text-white font-bold mb-6 text-center">🤔 Quick Decision Flowchart</h3>
+                
+                <div class="max-w-3xl mx-auto">
+                    <!-- Question 1 -->
+                    <div class="bg-slate-700 rounded-xl p-4 text-center mb-4">
+                        <div class="text-white font-medium">Are you building a standalone product/app?</div>
+                    </div>
+                    
+                    <div class="flex justify-center gap-20 mb-4">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-sm">Y</div>
+                            <div class="text-slate-500 text-sm">↓</div>
+                            <div class="bg-indigo-500/20 border border-indigo-500 rounded-lg px-4 py-2 mt-2">
+                                <div class="text-indigo-300 font-medium">Raw LangChain</div>
+                                <div class="text-indigo-400 text-xs">Full code control</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-sm">N</div>
+                            <div class="text-slate-500 text-sm">↓</div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="bg-slate-700 rounded-xl p-4 text-center mb-4 ml-24">
+                        <div class="text-white font-medium">Do you need custom memory, RAG, or advanced chains?</div>
+                    </div>
+
+                    <div class="flex justify-center gap-20 mb-4 ml-24">
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-sm">Y</div>
+                            <div class="text-slate-500 text-sm">↓</div>
+                            <div class="bg-amber-500/20 border border-amber-500 rounded-lg px-4 py-2 mt-2">
+                                <div class="text-amber-300 font-medium">LangChain in n8n</div>
+                                <div class="text-amber-400 text-xs">Sub-nodes + Code Node</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-sm">N</div>
+                            <div class="text-slate-500 text-sm">↓</div>
+                            <div class="bg-emerald-500/20 border border-emerald-500 rounded-lg px-4 py-2 mt-2">
+                                <div class="text-emerald-300 font-medium">n8n Standard</div>
+                                <div class="text-emerald-400 text-xs">AI Agent / Chains</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specific Use Cases Guide -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-6">📋 Which Level for Which Use Case?</h2>
+            
+            <div class="grid grid-cols-3 gap-6">
+                <!-- Use Raw LangChain -->
+                <div class="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">🦜</span>
+                        <span class="text-indigo-400 font-bold">Use Raw LangChain</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>Building a SaaS product with AI</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>Need bleeding-edge features</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>Custom model fine-tuning integration</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>Complex agent architectures</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>High-performance requirements</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-400 mt-1">•</span>
+                            <span>You're a developer who loves code</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Use LangChain in n8n -->
+                <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">🔧</span>
+                        <span class="text-amber-400 font-bold">Use LangChain in n8n</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Custom RAG with specific chunking</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Special memory strategies needed</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Building custom tools for agents</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Specific vector store (Pinecone, etc.)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Complex prompt engineering</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-400 mt-1">•</span>
+                            <span>Features not yet in standard nodes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Use n8n Standard -->
+                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">✅</span>
+                        <span class="text-emerald-400 font-bold">Use n8n Standard Nodes</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>Simple chatbots and assistants</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>Basic Q&A over documents</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>Content generation workflows</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>Agent with built-in tools</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>Quick prototypes and MVPs</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">•</span>
+                            <span>90% of automation use cases</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Ways Comparison Visual -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-10 card-shadow">
+            <h2 class="text-xl font-bold text-white mb-6">👨‍💻 Same Task, Three Ways</h2>
+            <p class="text-slate-400 text-center mb-6">Building a simple AI assistant that answers questions</p>
+            
+            <div class="grid grid-cols-3 gap-4">
+                <!-- Way 1: n8n Standard -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-emerald-500 rounded flex items-center justify-center text-white font-bold text-xs">1</div>
+                        <span class="text-emerald-400 font-semibold text-sm">n8n Standard Node</span>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4">
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="bg-orange-500/20 border border-orange-500 rounded-lg px-3 py-2 text-orange-300 text-xs w-full text-center">
+                                🤖 AI Agent Node
+                            </div>
+                            <div class="text-xs text-slate-500">+ configure in UI</div>
+                        </div>
+                        <div class="mt-4 space-y-1">
+                            <div class="text-emerald-400 text-xs">✓ 30 seconds</div>
+                            <div class="text-emerald-400 text-xs">✓ Zero code</div>
+                            <div class="text-emerald-400 text-xs">✓ Visual debugging</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Way 2: n8n with Sub-Nodes -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-amber-500 rounded flex items-center justify-center text-white font-bold text-xs">2</div>
+                        <span class="text-amber-400 font-semibold text-sm">n8n + LangChain Sub-Nodes</span>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-4">
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="bg-orange-500/20 border border-orange-500 rounded px-2 py-1 text-orange-300 text-xs">
+                                🤖 Agent
+                            </div>
+                            <div class="flex gap-1">
+                                <div class="bg-indigo-500/20 border border-indigo-500 rounded px-2 py-1 text-indigo-300 text-xs">🧠</div>
+                                <div class="bg-purple-500/20 border border-purple-500 rounded px-2 py-1 text-purple-300 text-xs">💾</div>
+                            </div>
+                            <div class="bg-cyan-500/20 border border-cyan-500 rounded px-2 py-1 text-cyan-300 text-xs">🔧 Custom Tool</div>
+                        </div>
+                        <div class="mt-4 space-y-1">
+                            <div class="text-amber-400 text-xs">✓ 5-10 minutes</div>
+                            <div class="text-amber-400 text-xs">✓ More control</div>
+                            <div class="text-amber-400 text-xs">✓ Still visual</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Way 3: Raw LangChain -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-indigo-500 rounded flex items-center justify-center text-white font-bold text-xs">3</div>
+                        <span class="text-indigo-400 font-semibold text-sm">Raw LangChain Code</span>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-3">
+                        <div class="code-block text-xs" style="padding: 8px; font-size: 10px;">
+                            <span class="keyword">from</span> <span class="variable">langchain</span> ...
+                            <br>
+                            <span class="keyword">from</span> <span class="variable">langchain_openai</span> ...
+                            <br><br>
+                            <span class="variable">llm</span> = <span class="class">ChatOpenAI</span>()
+                            <br>
+                            <span class="variable">memory</span> = <span class="class">ConversationBufferMemory</span>()
+                            <br>
+                            <span class="variable">tools</span> = [...]
+                            <br>
+                            <span class="variable">agent</span> = <span class="function">initialize_agent</span>(...)
+                            <br><br>
+                            <span class="comment"># + Flask/FastAPI server</span>
+                            <br>
+                            <span class="comment"># + error handling</span>
+                            <br>
+                            <span class="comment"># + deployment config</span>
+                        </div>
+                        <div class="mt-2 space-y-1">
+                            <div class="text-red-400 text-xs">⚠ 1-2 hours</div>
+                            <div class="text-red-400 text-xs">⚠ Full coding</div>
+                            <div class="text-red-400 text-xs">⚠ Manual everything</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-8 text-white">
+            <h2 class="text-2xl font-bold mb-4 text-center">📌 Key Takeaways</h2>
+            <div class="max-w-3xl mx-auto space-y-4 text-emerald-50">
+                <p>
+                    <strong class="text-white">1.</strong> <strong class="text-white">LangChain</strong> is a code library for building AI applications. When you use n8n's AI nodes, you're already using LangChain—just wrapped in a visual interface.
+                </p>
+                <p>
+                    <strong class="text-white">2.</strong> <strong class="text-white">You have three levels of control:</strong> Standard n8n nodes (easiest), LangChain sub-nodes in n8n (medium), and raw LangChain code (most control but hardest).
+                </p>
+                <p>
+                    <strong class="text-white">3.</strong> <strong class="text-white">For 90% of automation use cases,</strong> n8n's standard AI nodes are sufficient. Only go deeper when you have specific requirements that standard nodes don't support.
+                </p>
+                <p>
+                    <strong class="text-white">4.</strong> <strong class="text-white">Use raw LangChain</strong> only if you're building a standalone product or need absolute control and latest features.
+                </p>
+                <div class="bg-white/20 rounded-xl p-4 mt-6">
+                    <div class="text-center font-semibold text-lg">
+                        🎯 The Rule: Start simple (n8n standard) → Add complexity only when needed → Code only when building products
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-slate-500 text-sm">
+            Created for n8n + AI training materials | Comprehensive Guide to LangChain & n8n | Varun Tyagi
+        </div>
+
+    </div>
+</body>
+</html>
